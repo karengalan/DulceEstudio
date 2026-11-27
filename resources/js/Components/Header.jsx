@@ -1,5 +1,6 @@
 import logo from '../assets/img/logo.webp'
 import { Link, usePage } from '@inertiajs/react'
+import BotonTema from './BotonTema.jsx'
 
 function Header() {
     const { auth } = usePage().props
@@ -24,6 +25,7 @@ function Header() {
                     aria-label="Navegación principal"
                     className="flex flex-wrap items-center gap-2"
                 >
+                    <BotonTema />
                     <button
                         type="button"
                         className="rounded-lg px-3 py-2 font-semibold transition-colors hover:bg-[#F8F1F8] focus-visible:outline-2 focus-visible:outline-[#21694E]"
