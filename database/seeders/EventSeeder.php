@@ -2,15 +2,24 @@
 
 namespace Database\Seeders;
 
+use App\Models\Category;
 use App\Models\Event;
+use App\Models\User;
 use Illuminate\Database\Seeder;
 
 class EventSeeder extends Seeder
 {
     public function run(): void
     {
+        // Los usuarios y las categorías los crean otros seeders,
+        // por eso DatabaseSeeder los llama antes que a este.
+        $organizador = User::where('email', 'organizador@dulceestudio.com')->firstOrFail();
+        $admin = User::where('email', 'admin@gmail.com')->firstOrFail();
+        $categorias = Category::pluck('id', 'name');
+
         $eventos = [
             [
+                'user_id' => $organizador->id,
                 'title' => 'Pastelería francesa',
                 'description' => 'Aprendé a preparar clásicos de la pastelería francesa y conocé sus técnicas principales.',
                 'category' => 'Pastelería',
@@ -20,6 +29,7 @@ class EventSeeder extends Seeder
                 'price' => 18000,
             ],
             [
+                'user_id' => $organizador->id,
                 'title' => 'Repostería vegana',
                 'description' => 'Descubrí cómo preparar postres sin ingredientes de origen animal.',
                 'category' => 'Repostería vegana',
@@ -29,6 +39,7 @@ class EventSeeder extends Seeder
                 'price' => 15000,
             ],
             [
+                'user_id' => $organizador->id,
                 'title' => 'Panadería artesanal',
                 'description' => 'Conocé las bases del amasado y la fermentación para elaborar panes caseros.',
                 'category' => 'Panadería',
@@ -38,6 +49,7 @@ class EventSeeder extends Seeder
                 'price' => 16000,
             ],
             [
+                'user_id' => $organizador->id,
                 'title' => 'Galletitas caseras',
                 'description' => 'Prepará galletitas de manteca, avena y chips de chocolate con recetas sencillas.',
                 'category' => 'Pastelería',
@@ -47,6 +59,7 @@ class EventSeeder extends Seeder
                 'price' => 12000,
             ],
             [
+                'user_id' => $organizador->id,
                 'title' => 'Galletitas decoradas con glasé',
                 'description' => 'Practicá técnicas de delineado y relleno para decorar tus galletitas.',
                 'category' => 'Decoración',
@@ -56,6 +69,7 @@ class EventSeeder extends Seeder
                 'price' => 14000,
             ],
             [
+                'user_id' => $organizador->id,
                 'title' => 'Técnicas de merengue',
                 'description' => 'Aprendé las diferencias y los usos del merengue italiano, suizo y francés.',
                 'category' => 'Pastelería',
@@ -64,7 +78,10 @@ class EventSeeder extends Seeder
                 'image' => '/images/merengue-italiano.webp',
                 'price' => 15000,
             ],
+            // Los dos últimos talleres pertenecen al administrador, para poder
+            // comprobar que el organizador no ve ni edita los talleres ajenos.
             [
+                'user_id' => $admin->id,
                 'title' => 'Macarons desde cero',
                 'description' => 'Conocé los pasos para preparar macarons, desde las tapas hasta sus rellenos.',
                 'category' => 'Pastelería',
@@ -74,6 +91,7 @@ class EventSeeder extends Seeder
                 'price' => 20000,
             ],
             [
+                'user_id' => $admin->id,
                 'title' => 'Decoración de galletitas para celebraciones',
                 'description' => 'Combiná colores y diseños para crear galletitas decoradas para distintas ocasiones.',
                 'category' => 'Decoración',
@@ -85,6 +103,8 @@ class EventSeeder extends Seeder
         ];
 
         foreach ($eventos as $evento) {
+            $evento['category_id'] = $categorias[$evento['category']];
+
             Event::updateOrCreate(
                 ['title' => $evento['title']],
                 $evento

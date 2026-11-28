@@ -2,7 +2,6 @@
 
 namespace Database\Seeders;
 
-use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
@@ -10,16 +9,16 @@ class DatabaseSeeder extends Seeder
 {
     use WithoutModelEvents;
 
-    
     public function run(): void
     {
-        $this->call(AdminSeeder::class);
-        $this->call(OrganizadorSeeder::class);
-        
-        
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+        // El orden importa: primero los roles y los usuarios,
+        // después las categorías y, al final, los talleres.
+        $this->call([
+            AdminSeeder::class,
+            OrganizadorSeeder::class,
+            UsuarioOrganizadorSeeder::class,
+            CategorySeeder::class,
+            EventSeeder::class,
         ]);
     }
 }

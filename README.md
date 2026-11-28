@@ -72,6 +72,28 @@ El estado vive en `Index.jsx` con `useState`:
 
 Con esos dos valores, `Index` filtra los talleres y le pasa a `ListaEventos` solo los que coinciden. Las categorías se obtienen de los propios talleres, por lo que si se agrega una nueva en la base, aparece sola en el filtro. `ListaCategorias` y `Buscador` reciben el valor actual y una función para modificarlo, y no guardan estado propio.
 
+## Modelo de datos
+
+El proyecto usa tres tablas relacionadas entre sí.
+
+| Tabla | Qué guarda | Campos principales |
+|---|---|---|
+| `users` | Las personas que usan la plataforma. | `id`, `name`, `email`, `password` |
+| `categories` | Las categorías de los talleres. | `id`, `name` (único) |
+| `events` | Los talleres. | `id`, `user_id`, `category_id`, `title`, `description`, `date`, `location`, `image`, `price` |
+
+### Relaciones
+
+- Un usuario tiene muchos talleres, y cada taller pertenece a un usuario (`hasMany` en `User` y `belongsTo` en `Event`).
+- Una categoría tiene muchos talleres, y cada taller pertenece a una categoría (`hasMany` en `Category` y `belongsTo` en `Event`).
+
+### Claves foráneas de `events`
+
+- `user_id` apunta a `users.id`. Si se elimina el usuario, se eliminan sus talleres.
+- `category_id` apunta a `categories.id`. Si se elimina la categoría, sus talleres quedan sin categoría.
+
+Las dos columnas aceptan valores nulos, porque se agregaron con una migración sobre una tabla que ya tenía talleres. La columna de texto `category` se mantiene por ahora, porque el listado la usa para filtrar. La relación con la tabla `categories` se establece mediante `category_id`.
+
 ## Instrucciones de ejecución
 
 Se necesita PHP 8.2 o superior con PDO MySQL habilitado, Composer, Node.js, npm y MySQL o MariaDB. El proyecto se probó con Node.js 24 y el servicio MySQL de XAMPP.
@@ -108,12 +130,13 @@ Se necesita PHP 8.2 o superior con PDO MySQL habilitado, Composer, Node.js, npm 
    DB_PASSWORD=
    ```
 
-5. Crear las tablas y cargar los talleres. Ejecutar el seeder una vez sobre la base recién creada.
+5. Crear las tablas y cargar los datos de ejemplo con un solo comando. Este comando borra y vuelve a crear todas las tablas de `eventos_db`.
 
    ```bash
-   php artisan migrate
-   php artisan db:seed --class=EventSeeder
+   php artisan migrate:fresh --seed
    ```
+
+   Los seeders crean los roles y permisos, un usuario administrador, un usuario organizador, las cuatro categorías y los ocho talleres.
 
 6. Iniciar Laravel en una terminal.
 
@@ -129,6 +152,29 @@ Se necesita PHP 8.2 o superior con PDO MySQL habilitado, Composer, Node.js, npm 
 
 Con ambos servidores activos, abrir [Dulce Estudio](http://127.0.0.1:8000/eventos). La página de inicio también redirige al listado de talleres.
 
+
+## Usuarios de prueba
+
+Después de ejecutar `php artisan migrate:fresh --seed` se pueden usar estas cuentas en `/login`.
+
+| Rol | Email | Contraseña |
+|---|---|---|
+| Administrador | `admin@gmail.com` | `Admin1234!` |
+| Organizador | `organizador@dulceestudio.com` | `Organizador1234!` |
+
+El administrador puede ver, editar y eliminar cualquier taller. El organizador solo gestiona los talleres asociados a su usuario. De los ocho talleres de ejemplo, seis pertenecen al organizador y dos al administrador. Las personas que se registran desde la página reciben el rol Organizador.
+
+### Seeders
+
+| Seeder | Qué carga |
+|---|---|
+| `AdminSeeder` | Rol Administrador, sus permisos y el usuario administrador. |
+| `OrganizadorSeeder` | Rol Organizador y sus permisos. |
+| `UsuarioOrganizadorSeeder` | Usuario organizador de prueba con su rol. |
+| `CategorySeeder` | Las cuatro categorías de ejemplo. |
+| `EventSeeder` | Los ocho talleres, asociados a los usuarios y a las categorías. |
+
+`DatabaseSeeder` los ejecuta en este orden, y el orden importa porque los talleres necesitan que ya existan los usuarios y las categorías.
 
 ## Capturas
 
