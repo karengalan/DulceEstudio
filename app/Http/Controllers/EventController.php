@@ -6,6 +6,10 @@ use App\Models\Event;
 use Inertia\Inertia;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
+use App\Models\Category;
+use App\Support\ImagenEvento;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\ValidationException;
 
 class EventController extends Controller
 {
@@ -51,8 +55,37 @@ class EventController extends Controller
     {
         Gate::authorize('create', Event::class);
         return Inertia::render('Events/Create', [
-            'categorias' => [],
+            'categorias' => Category::orderBy('name')->get(['id', 'name']),
         ]);
+    }
+
+    public function store(Request $request)
+    {
+        Gate::authorize('create', Event::class);
+
+        $datos = $this->validarTaller($request);
+        $categoria = Category::findOrFail($datos['category_id']);
+
+        $datos['user_id'] = $request->user()->id;
+        $datos['category'] = $categoria->name;
+        $datos['image'] = ImagenEvento::guardar($request->file('image'));
+
+        if ($datos['image'] === '/storage/') {
+            throw ValidationException::withMessages([
+                'image' => 'No se pudo guardar la imagen. Intentá nuevamente.',
+            ]);
+        }
+
+        try {
+            $event = DB::transaction(function () use ($datos) {
+                return Event::create($datos);
+            });
+        } catch (\Throwable $error) {
+            ImagenEvento::eliminar($datos['image']);
+            throw $error;
+        }
+
+        return redirect('/eventos/' . $event->id);
     }
 
     public function edit(string $id)

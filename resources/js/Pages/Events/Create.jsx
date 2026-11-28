@@ -4,7 +4,7 @@ import Footer from '../../Components/Footer.jsx'
 import ErrorCampo from '../../Components/ErrorCampo.jsx'
 
 export default function Create({ categorias = [] }) {
-    const { data, setData, errors } = useForm({
+    const { data, setData, errors, post, processing } = useForm({
         title: '',
         description: '',
         category_id: '',
@@ -16,6 +16,14 @@ export default function Create({ categorias = [] }) {
 
     const claseCampo =
         'mt-2 w-full rounded-lg border border-[#21694E] bg-white px-3 py-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#21694E]'
+
+    function enviarFormulario(evento) {
+        evento.preventDefault()
+
+        post('/dashboard/talleres', {
+            forceFormData: true,
+        })
+    }
 
     return (
         <div className="flex min-h-screen flex-col">
@@ -29,7 +37,7 @@ export default function Create({ categorias = [] }) {
                     </h1>
 
                     <form
-                        onSubmit={(evento) => evento.preventDefault()}
+                        onSubmit={enviarFormulario}
                         className="space-y-5"
                         noValidate
                     >
@@ -161,10 +169,10 @@ export default function Create({ categorias = [] }) {
                         <div className="flex flex-wrap items-center gap-4">
                             <button
                                 type="submit"
-                                disabled
-                                className="cursor-not-allowed rounded-lg bg-[#21694E] px-4 py-3 font-semibold text-white opacity-60"
+                                disabled={processing || categorias.length === 0}
+                                className="rounded-lg bg-[#21694E] px-4 py-3 font-semibold text-white hover:bg-[#18513B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#21694E] disabled:cursor-not-allowed disabled:opacity-60"
                             >
-                                Guardar taller
+                                {processing ? 'Guardando...' : 'Guardar taller'}
                             </button>
 
                             <Link

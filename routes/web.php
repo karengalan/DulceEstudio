@@ -27,3 +27,6 @@ Route::get('/dashboard/talleres/crear', [EventController::class, 'create'])
 Route::get('/dashboard/talleres/{id}/editar', [EventController::class, 'edit'])
     ->middleware('auth');
 
+Route::post('/dashboard/talleres', [EventController::class, 'store'])
+    ->middleware('auth');
+
