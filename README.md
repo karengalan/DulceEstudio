@@ -130,12 +130,13 @@ Se necesita PHP 8.2 o superior con PDO MySQL habilitado, Composer, Node.js, npm 
    DB_PASSWORD=
    ```
 
-5. Crear las tablas y cargar los datos de ejemplo. El seeder crea los ocho talleres, las cuatro categorías y un organizador de ejemplo. Ejecutar el seeder sobre la base recién creada.
+5. Crear las tablas y cargar los datos de ejemplo con un solo comando. Este comando borra y vuelve a crear todas las tablas de `eventos_db`.
 
    ```bash
-   php artisan migrate
-   php artisan db:seed --class=EventSeeder
+   php artisan migrate:fresh --seed
    ```
+
+   Los seeders crean los roles y permisos, un usuario administrador, un usuario organizador, las cuatro categorías y los ocho talleres.
 
 6. Iniciar Laravel en una terminal.
 
@@ -151,6 +152,29 @@ Se necesita PHP 8.2 o superior con PDO MySQL habilitado, Composer, Node.js, npm 
 
 Con ambos servidores activos, abrir [Dulce Estudio](http://127.0.0.1:8000/eventos). La página de inicio también redirige al listado de talleres.
 
+
+## Usuarios de prueba
+
+Después de ejecutar `php artisan migrate:fresh --seed` se pueden usar estas cuentas en `/login`.
+
+| Rol | Email | Contraseña |
+|---|---|---|
+| Administrador | `admin@gmail.com` | `Admin1234!` |
+| Organizador | `organizador@dulceestudio.com` | `Organizador1234!` |
+
+El administrador puede ver, editar y eliminar cualquier taller. El organizador solo gestiona los talleres asociados a su usuario. De los ocho talleres de ejemplo, seis pertenecen al organizador y dos al administrador. Las personas que se registran desde la página reciben el rol Organizador.
+
+### Seeders
+
+| Seeder | Qué carga |
+|---|---|
+| `AdminSeeder` | Rol Administrador, sus permisos y el usuario administrador. |
+| `OrganizadorSeeder` | Rol Organizador y sus permisos. |
+| `UsuarioOrganizadorSeeder` | Usuario organizador de prueba con su rol. |
+| `CategorySeeder` | Las cuatro categorías de ejemplo. |
+| `EventSeeder` | Los ocho talleres, asociados a los usuarios y a las categorías. |
+
+`DatabaseSeeder` los ejecuta en este orden, y el orden importa porque los talleres necesitan que ya existan los usuarios y las categorías.
 
 ## Capturas
 
