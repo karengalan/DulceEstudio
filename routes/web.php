@@ -30,3 +30,5 @@ Route::get('/dashboard/talleres/{id}/editar', [EventController::class, 'edit'])
 Route::post('/dashboard/talleres', [EventController::class, 'store'])
     ->middleware('auth');
 
+Route::put('/dashboard/talleres/{id}', [EventController::class, 'update'])
+    ->middleware('auth');

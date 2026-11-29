@@ -43,12 +43,14 @@ class EventController extends Controller
             ],
         ]);
     }
-    public function show(string $id)
+    public function show( Request $request,string $id)
     {
         $event = Event::findOrFail($id);
 
         return Inertia::render('Events/Show', [
             'event' => $event,
+            'volverAlPanel' => $request ->query('origen') === 'dashboard'
+            && gate::allows('viewAny', Event::class),
         ]);
     }
     public function create()
@@ -95,9 +97,55 @@ class EventController extends Controller
 
         return Inertia::render('Events/Edit', [
             'event' => $event,
-            'categorias' => [],
+            'categorias' => Category::orderBy('name')->get(['id', 'name']),
         ]);
     }
+
+    public function update(Request $request, string $id)
+{
+    $event = Event::findOrFail($id);
+    Gate::authorize('update', $event);
+
+    $datos = $this->validarTaller($request, true);
+    $categoria = Category::findOrFail($datos['category_id']);
+
+    $datos['category'] = $categoria->name;
+
+    $imagenAnterior = $event->image;
+    $imagenNueva = null;
+
+    unset($datos['image']);
+
+    if ($request->hasFile('image')) {
+        $imagenNueva = ImagenEvento::guardar($request->file('image'));
+
+        if ($imagenNueva === '/storage/') {
+            throw ValidationException::withMessages([
+                'image' => 'No se pudo guardar la imagen. Intentá nuevamente.',
+            ]);
+        }
+
+        $datos['image'] = $imagenNueva;
+    }
+
+    try {
+        DB::transaction(function () use ($event, $datos) {
+            $event->update($datos);
+        });
+    } catch (\Throwable $error) {
+        if ($imagenNueva !== null) {
+            ImagenEvento::eliminar($imagenNueva);
+        }
+
+        throw $error;
+    }
+
+    if ($imagenNueva !== null && $imagenAnterior !== $imagenNueva) {
+        ImagenEvento::eliminar($imagenAnterior);
+    }
+
+    return redirect('/eventos/' . $event->id . '?origen=dashboard', 303);
+}
 
     private function validarTaller(Request $request, bool $esEdicion = false): array
     {

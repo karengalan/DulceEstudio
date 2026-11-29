@@ -4,7 +4,8 @@ import Footer from '../../Components/Footer.jsx'
 import ErrorCampo from '../../Components/ErrorCampo.jsx'
 
 export default function Edit({ event, categorias = [] }) {
-    const { data, setData, errors } = useForm({
+    const { data, setData, errors, post, processing } = useForm({
+        _method: 'put',
         title: event.title,
         description: event.description,
         category_id: event.category_id ?? '',
@@ -16,6 +17,14 @@ export default function Edit({ event, categorias = [] }) {
 
     const claseCampo =
         'mt-2 w-full rounded-lg border border-[#21694E] bg-white px-3 py-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#21694E]'
+
+    function enviarFormulario(evento) {
+        evento.preventDefault()
+
+        post(`/dashboard/talleres/${event.id}`, {
+            forceFormData: true,
+        })
+    }
 
     return (
         <div className="flex min-h-screen flex-col">
@@ -30,7 +39,7 @@ export default function Edit({ event, categorias = [] }) {
                     </h1>
 
                     <form
-                        onSubmit={(evento) => evento.preventDefault()}
+                        onSubmit={enviarFormulario}
                         className="space-y-5"
                         noValidate
                     >
@@ -62,7 +71,7 @@ export default function Edit({ event, categorias = [] }) {
                                 rows={4}
                                 required
                             />
-                            	<ErrorCampo mensaje={errors.description} />
+                            <ErrorCampo mensaje={errors.description} />
                         </div>
 
                         <div>
@@ -89,7 +98,7 @@ export default function Edit({ event, categorias = [] }) {
                                     </option>
                                 ))}
                             </select>
-                            	<ErrorCampo mensaje={errors.category_id} />
+                            <ErrorCampo mensaje={errors.category_id} />
 
                             {categorias.length === 0 && (
                                 <p className="mt-2 text-sm text-[#754075]">
@@ -126,7 +135,7 @@ export default function Edit({ event, categorias = [] }) {
                                 maxLength={255}
                                 required
                             />
-                            	<ErrorCampo mensaje={errors.location} />
+                            <ErrorCampo mensaje={errors.location} />
                         </div>
 
                         <div>
@@ -143,7 +152,7 @@ export default function Edit({ event, categorias = [] }) {
                                 step="0.01"
                                 required
                             />
-                            	<ErrorCampo mensaje={errors.price} />
+                            <ErrorCampo mensaje={errors.price} />
                         </div>
 
                         <div>
@@ -176,10 +185,10 @@ export default function Edit({ event, categorias = [] }) {
                         <div className="flex flex-wrap items-center gap-4">
                             <button
                                 type="submit"
-                                disabled
-                                className="cursor-not-allowed rounded-lg bg-[#21694E] px-4 py-3 font-semibold text-white opacity-60"
+                                disabled={processing || categorias.length === 0}
+                                className="rounded-lg bg-[#21694E] px-4 py-3 font-semibold text-white hover:bg-[#18513B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#21694E] disabled:cursor-not-allowed disabled:opacity-60"
                             >
-                                Guardar cambios
+                                {processing ? 'Guardando...' : 'Guardar cambios'}
                             </button>
 
                             <Link

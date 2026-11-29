@@ -3,7 +3,7 @@ import Header from '../../Components/Header.jsx'
 import Footer from '../../Components/Footer.jsx'
 import { formatearFecha, formatearPrecio } from '../../utils/format.js'
 
-export default function Show({ event }) {
+export default function Show({ event, volverAlPanel = false }) {
     const fechaVisible = formatearFecha(event.date)
     const precioVisible = formatearPrecio(event.price)
 
@@ -13,10 +13,10 @@ export default function Show({ event }) {
 
             <main className="mx-auto w-full max-w-6xl flex-1 px-6 py-8 text-[#242423]">
                 <Link
-                    href="/eventos"
+                    href={volverAlPanel ? '/dashboard' : '/eventos'}
                     className="mb-5 inline-block font-bold text-[#21694E] underline"
                 >
-                    ← Volver a los talleres
+                    {volverAlPanel ? '← Volver al panel' : '← Volver a los talleres'}
                 </Link>
 
                 <article className="grid items-center gap-6 rounded-3xl bg-[#F8F1F8] p-6 md:grid-cols-2 md:gap-8 md:p-10">
