@@ -11,7 +11,7 @@ export default function Registro() {
     })
 
     const claseCampo =
-        'w-full rounded-lg border border-[#21694E] bg-white px-3 py-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#21694E]'
+        'w-full rounded-lg border border-borde bg-tarjeta px-3 py-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foco'
 
     function enviarFormulario(evento) {
         evento.preventDefault()
@@ -28,8 +28,8 @@ export default function Registro() {
             <Header />
 
             <main className="flex-1 px-6 py-10">
-                <section className="mx-auto max-w-md rounded-2xl bg-[#F8F1F8] p-6">
-                    <h1 className="mb-6 text-3xl font-bold text-[#754075]">
+                <section className="mx-auto max-w-md rounded-2xl bg-panel p-6">
+                    <h1 className="mb-6 text-3xl font-bold text-titulo">
                         Crear una cuenta
                     </h1>
 
@@ -57,7 +57,7 @@ export default function Registro() {
                             />
 
                             {errors.name && (
-                                <p className="mt-1 text-sm text-red-700">
+                                <p className="mt-1 text-sm text-error">
                                     {errors.name}
                                 </p>
                             )}
@@ -86,7 +86,7 @@ export default function Registro() {
                             />
 
                             {errors.email && (
-                                <p className="mt-1 text-sm text-red-700">
+                                <p className="mt-1 text-sm text-error">
                                     {errors.email}
                                 </p>
                             )}
@@ -119,7 +119,7 @@ export default function Registro() {
                             </p>
 
                             {errors.password && (
-                                <p className="mt-1 text-sm text-red-700">
+                                <p className="mt-1 text-sm text-error">
                                     {errors.password}
                                 </p>
                             )}
@@ -154,7 +154,7 @@ export default function Registro() {
                         <button
                             type="submit"
                             disabled={processing}
-                            className="w-full rounded-lg bg-[#21694E] px-4 py-3 font-semibold text-white hover:bg-[#18513B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#21694E] disabled:cursor-wait disabled:opacity-60"
+                            className="w-full rounded-lg bg-accion px-4 py-3 font-semibold text-texto-accion hover:bg-accion-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foco disabled:cursor-wait disabled:opacity-60"
                         >
                             {processing ? 'Creando cuenta…' : 'Registrarme'}
                         </button>
@@ -162,7 +162,7 @@ export default function Registro() {
 
                     <Link
                         href="/eventos"
-                        className="mt-5 inline-block text-[#21694E] underline"
+                        className="mt-5 inline-block text-enlace underline"
                     >
                         Volver a los talleres
                     </Link>

@@ -15,8 +15,8 @@ export default function Dashboard({ events, permisos = {} }) {
             <Header />
 
             <main className="flex-1 px-6 py-10">
-                <section className="mx-auto max-w-6xl rounded-2xl bg-[#F8F1F8] p-6">
-                    <h1 className="text-3xl font-semibold text-[#754075]">
+                <section className="mx-auto max-w-6xl rounded-2xl bg-panel p-6">
+                    <h1 className="text-3xl font-semibold text-titulo">
                         Administración de talleres
                     </h1>
 
@@ -31,7 +31,7 @@ export default function Dashboard({ events, permisos = {} }) {
                     {permisos.crear && (
                         <Link
                             href="/dashboard/talleres/crear"
-                            className="mr-3 mt-6 inline-block rounded-lg bg-[#21694E] px-4 py-3 font-semibold text-white hover:bg-[#18513B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#21694E]"
+                            className="mr-3 mt-6 inline-block rounded-lg bg-accion px-4 py-3 font-semibold text-texto-accion hover:bg-accion-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foco"
                         >
                             Nuevo taller
                         </Link>
@@ -39,12 +39,12 @@ export default function Dashboard({ events, permisos = {} }) {
 
                     <Link
                         href="/eventos"
-                        className="mt-6 inline-block rounded-lg bg-[#21694E] px-4 py-3 font-semibold text-white hover:bg-[#18513B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#21694E]"
+                        className="mt-6 inline-block rounded-lg bg-accion px-4 py-3 font-semibold text-texto-accion hover:bg-accion-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foco"
                     >
                         Ver catálogo de talleres
                     </Link>
                     <div className="mt-8 space-y-4">
-                        <h2 className="text-2xl font-semibold text-[#754075]">
+                        <h2 className="text-2xl font-semibold text-titulo">
                             Listado de talleres
                         </h2>
 
@@ -54,10 +54,10 @@ export default function Dashboard({ events, permisos = {} }) {
                             events.data.map((evento) => (
                                 <article
                                     key={evento.id}
-                                    className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-[#BD93BD] bg-white p-4"
+                                    className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-borde-suave bg-tarjeta p-4"
                                 >
                                     <div>
-                                        <h3 className="text-xl font-semibold text-[#754075]">
+                                        <h3 className="text-xl font-semibold text-titulo">
                                             {evento.title}
                                         </h3>
                                         <p>
@@ -72,7 +72,7 @@ export default function Dashboard({ events, permisos = {} }) {
                                         {evento.permisos?.editar && (
                                             <Link
                                                 href={`/dashboard/talleres/${evento.id}/editar`}
-                                                className="rounded-lg bg-[#21694E] px-4 py-2 font-semibold text-white hover:bg-[#18513B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#21694E]"
+                                                className="rounded-lg bg-accion px-4 py-2 font-semibold text-texto-accion hover:bg-accion-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foco"
                                             >
                                                 Editar taller
                                             </Link>

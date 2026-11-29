@@ -7,7 +7,7 @@ function ListaCategorias({
 }) {
     return (
         <section className="mx-auto max-w-6xl space-y-6">
-            <h2 className="text-2xl font-semibold text-[#754075]">
+            <h2 className="text-2xl font-semibold text-titulo">
                 Categorías
             </h2>
 

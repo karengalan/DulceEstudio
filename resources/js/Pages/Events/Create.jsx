@@ -15,7 +15,7 @@ export default function Create({ categorias = [] }) {
     })
 
     const claseCampo =
-        'mt-2 w-full rounded-lg border border-[#21694E] bg-white px-3 py-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#21694E]'
+        'mt-2 w-full rounded-lg border border-borde bg-tarjeta px-3 py-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foco'
 
     function enviarFormulario(evento) {
         evento.preventDefault()
@@ -31,8 +31,8 @@ export default function Create({ categorias = [] }) {
             <Header />
 
             <main className="flex-1 px-6 py-10">
-                <section className="mx-auto max-w-2xl rounded-2xl bg-[#F8F1F8] p-6">
-                    <h1 className="mb-6 text-3xl font-semibold text-[#754075]">
+                <section className="mx-auto max-w-2xl rounded-2xl bg-panel p-6">
+                    <h1 className="mb-6 text-3xl font-semibold text-titulo">
                         Nuevo taller
                     </h1>
 
@@ -95,7 +95,7 @@ export default function Create({ categorias = [] }) {
                             <ErrorCampo mensaje={errors.category_id} />
 
                             {categorias.length === 0 && (
-                                <p className="mt-2 text-sm text-[#754075]">
+                                <p className="mt-2 text-sm text-titulo">
                                     No hay categorías disponibles.
                                 </p>
                             )}
@@ -170,14 +170,14 @@ export default function Create({ categorias = [] }) {
                             <button
                                 type="submit"
                                 disabled={processing || categorias.length === 0}
-                                className="rounded-lg bg-[#21694E] px-4 py-3 font-semibold text-white hover:bg-[#18513B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#21694E] disabled:cursor-not-allowed disabled:opacity-60"
+                                className="rounded-lg bg-accion px-4 py-3 font-semibold text-texto-accion hover:bg-accion-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foco disabled:cursor-not-allowed disabled:opacity-60"
                             >
                                 {processing ? 'Guardando...' : 'Guardar taller'}
                             </button>
 
                             <Link
                                 href="/dashboard"
-                                className="rounded-lg px-4 py-3 font-semibold text-[#21694E] underline focus-visible:outline-2 focus-visible:outline-[#21694E]"
+                                className="rounded-lg px-4 py-3 font-semibold text-enlace underline focus-visible:outline-2 focus-visible:outline-foco"
                             >
                                 Volver al panel
                             </Link>

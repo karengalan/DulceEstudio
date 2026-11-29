@@ -1,6 +1,6 @@
 function Footer() {
     return (
-        <footer className="bg-[#BD93BD] px-6 py-6 text-[#242423]">
+        <footer className="bg-cabecera px-6 py-6 text-texto">
             <div className="mx-auto max-w-6xl space-y-2">
                 <p className="font-semibold">
                     Dulce Estudio

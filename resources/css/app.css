@@ -12,8 +12,60 @@
         'Segoe UI Symbol', 'Noto Color Emoji';
 }
 
+@theme {
+    --color-fondo: #FFFFFF;
+    --color-panel: #F8F1F8;
+    --color-tarjeta: #FFFFFF;
+    --color-cabecera: #BD93BD;
+    --color-texto: #242423;
+    --color-titulo: #754075;
+    --color-accion: #21694E;
+    --color-accion-hover: #18513B;
+    --color-texto-accion: #FFFFFF;
+    --color-categoria: #BFD8C2;
+    --color-enlace: #21694E;
+    --color-borde: #21694E;
+    --color-borde-suave: #BD93BD;
+    --color-foco: #21694E;
+    --color-error: #B91C1C;
+    --color-error-hover: #991B1B;
+    --color-error-suave: #FEF2F2;
+    --color-inactivo: #E5E7EB;
+    --color-suave: #6B7280;
+}
+
+html {
+    color-scheme: light;
+}
+
+html.dark {
+    color-scheme: dark;
+
+    --color-fondo: #17151C;
+    --color-panel: #242423;
+    --color-tarjeta: #242423;
+    --color-cabecera: #242423;
+    --color-texto: #F8F1F8;
+    --color-titulo: #D9B8E8;
+    --color-accion: #A9D9BD;
+    --color-accion-hover: #D9B8E8;
+    --color-texto-accion: #17151C;
+    --color-categoria: #754075;
+    --color-enlace: #A9D9BD;
+    --color-borde: #A9D9BD;
+    --color-borde-suave: #754075;
+    --color-foco: #F5B700;
+    --color-error: #FCA5A5;
+    --color-error-hover: #F87171;
+    --color-error-suave: #450A0A;
+    --color-inactivo: #242423;
+    --color-suave: #D1D5DB;
+}
+
 body {
     font-family: "Nunito", sans-serif;
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
 }
 
 h1, h2, h3, h4, h5, h6 {

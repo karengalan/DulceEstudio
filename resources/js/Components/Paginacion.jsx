@@ -6,7 +6,7 @@ export default function Paginacion({ paginacion }) {
     }
 
     const claseEnlace =
-        'rounded-lg bg-[#21694E] px-4 py-2 font-semibold text-white hover:bg-[#18513B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#21694E]'
+        'rounded-lg bg-accion px-4 py-2 font-semibold text-texto-accion hover:bg-accion-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foco'
 
     return (
         <nav
@@ -24,7 +24,7 @@ export default function Paginacion({ paginacion }) {
             ) : (
                 <span
                     aria-disabled="true"
-                    className="rounded-lg bg-gray-200 px-4 py-2 text-gray-500"
+                    className="rounded-lg bg-inactivo px-4 py-2 text-suave"
                 >
                     Anterior
                 </span>
@@ -45,7 +45,7 @@ export default function Paginacion({ paginacion }) {
             ) : (
                 <span
                     aria-disabled="true"
-                    className="rounded-lg bg-gray-200 px-4 py-2 text-gray-500"
+                    className="rounded-lg bg-inactivo px-4 py-2 text-suave"
                 >
                     Siguiente
                 </span>

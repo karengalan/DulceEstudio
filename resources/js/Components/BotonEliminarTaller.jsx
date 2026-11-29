@@ -18,7 +18,7 @@ export default function BotonEliminarTaller({ evento }) {
             <button
                 type="button"
                 onClick={() => dialogo.current.showModal()}
-                className="rounded-lg border border-red-700 px-4 py-2 font-semibold text-red-700 hover:bg-red-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-700"
+                className="rounded-lg border border-error px-4 py-2 font-semibold text-error hover:bg-error-suave focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foco"
             >
                 Eliminar taller
             </button>
@@ -26,11 +26,11 @@ export default function BotonEliminarTaller({ evento }) {
             <dialog
                 ref={dialogo}
                 aria-labelledby={idTitulo}
-                className="m-auto w-[90%] max-w-md rounded-2xl bg-[#F8F1F8] p-6 text-[#242423] shadow-xl backdrop:bg-black/50"
+                className="m-auto w-[90%] max-w-md rounded-2xl bg-panel p-6 text-texto shadow-xl backdrop:bg-black/50"
             >
                 <h2
                     id={idTitulo}
-                    className="text-2xl font-semibold text-[#754075]"
+                    className="text-2xl font-semibold text-titulo"
                 >
                     Eliminar taller
                 </h2>
@@ -44,7 +44,7 @@ export default function BotonEliminarTaller({ evento }) {
                         type="button"
                         onClick={() => dialogo.current.close()}
                         disabled={processing}
-                        className="rounded-lg bg-[#21694E] px-4 py-2 font-semibold text-white hover:bg-[#18513B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#21694E]"
+                        className="rounded-lg bg-accion px-4 py-2 font-semibold text-texto-accion hover:bg-accion-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foco"
                     >
                         Cancelar
                     </button>
@@ -53,7 +53,7 @@ export default function BotonEliminarTaller({ evento }) {
                         type="button"
                         onClick={confirmarEliminacion}
                         disabled={processing}
-                        className="rounded-lg bg-red-700 px-4 py-2 font-semibold text-white hover:bg-red-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-700 disabled:cursor-wait disabled:opacity-60"
+                        className="rounded-lg bg-error px-4 py-2 font-semibold text-texto-accion hover:bg-error-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foco disabled:cursor-wait disabled:opacity-60"
                     >
                         {processing ? 'Eliminando...' : 'Eliminar'}
                     </button>

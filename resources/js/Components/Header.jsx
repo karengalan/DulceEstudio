@@ -6,14 +6,14 @@ function Header() {
     const { auth } = usePage().props
 
     return (
-        <header className="border-b border-[#754075] bg-[#BD93BD] text-[#242423]">
+        <header className="border-b border-titulo bg-cabecera text-texto">
             <div className="mx-auto flex max-w-6xl flex-col gap-4 px-6 py-4 md:flex-row md:items-center md:justify-between">
 
                 <div className="flex items-center gap-3">
                     <img
                         src={logo}
                         alt="Logo de Dulce Estudio"
-                        className="h-16 w-16 object-contain"
+                        className="h-16 w-16 object-contain dark:invert"
                     />
 
                     <h1 className="text-3xl font-semibold">
@@ -28,21 +28,21 @@ function Header() {
                     <BotonTema />
                     <button
                         type="button"
-                        className="rounded-lg px-3 py-2 font-semibold transition-colors hover:bg-[#F8F1F8] focus-visible:outline-2 focus-visible:outline-[#21694E]"
+                        className="rounded-lg px-3 py-2 font-semibold transition-colors hover:bg-panel focus-visible:outline-2 focus-visible:outline-foco"
                     >
                         Inicio
                     </button>
 
                     <button
                         type="button"
-                        className="rounded-lg px-3 py-2 font-semibold transition-colors hover:bg-[#F8F1F8] focus-visible:outline-2 focus-visible:outline-[#21694E]"
+                        className="rounded-lg px-3 py-2 font-semibold transition-colors hover:bg-panel focus-visible:outline-2 focus-visible:outline-foco"
                     >
                         Eventos
                     </button>
 
                     <button
                         type="button"
-                        className="rounded-lg px-3 py-2 font-semibold transition-colors hover:bg-[#F8F1F8] focus-visible:outline-2 focus-visible:outline-[#21694E]"
+                        className="rounded-lg px-3 py-2 font-semibold transition-colors hover:bg-panel focus-visible:outline-2 focus-visible:outline-foco"
                     >
                         Favoritos
                     </button>
@@ -51,7 +51,7 @@ function Header() {
                         <>
                             <Link
                                 href="/dashboard"
-                                className="rounded-lg px-3 py-2 font-semibold transition-colors hover:bg-[#F8F1F8] focus-visible:outline-2 focus-visible:outline-[#21694E]"
+                                className="rounded-lg px-3 py-2 font-semibold transition-colors hover:bg-panel focus-visible:outline-2 focus-visible:outline-foco"
                             >
                                 Mis talleres
                             </Link>
@@ -63,7 +63,7 @@ function Header() {
                                 href="/logout"
                                 method="post"
                                 as="button"
-                                className="rounded-lg bg-[#21694E] px-4 py-2 font-semibold text-white transition-colors hover:bg-[#18513B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#21694E]"
+                                className="rounded-lg bg-accion px-4 py-2 font-semibold text-texto-accion transition-colors hover:bg-accion-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foco"
                             >
                                 Cerrar sesión
                             </Link>
@@ -71,7 +71,7 @@ function Header() {
                     ) : (
                         <Link
                             href="/login"
-                            className="rounded-lg bg-[#21694E] px-4 py-2 font-semibold text-white transition-colors hover:bg-[#18513B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#21694E]"
+                            className="rounded-lg bg-accion px-4 py-2 font-semibold text-texto-accion transition-colors hover:bg-accion-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foco"
                         >
                             Iniciar sesión
                         </Link>

@@ -3,7 +3,7 @@ function Buscador({ busqueda, onCambiarBusqueda }) {
         <div className="mx-auto max-w-6xl space-y-2">
             <label
                 htmlFor="busqueda-eventos"
-                className="block font-bold text-[#242423]"
+                className="block font-bold text-texto"
             >
                 Buscar talleres y actividades
             </label>
@@ -14,7 +14,7 @@ function Buscador({ busqueda, onCambiarBusqueda }) {
                 placeholder="Por ejemplo: macarons"
                 value={busqueda}
                 onChange={(e) => onCambiarBusqueda(e.target.value)}
-                className="w-full rounded-xl border border-[#21694E] bg-white px-4 py-3 text-[#242423] placeholder:text-gray-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#21694E]"
+                className="w-full rounded-xl border border-borde bg-tarjeta px-4 py-3 text-texto placeholder:text-suave focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foco"
             />
         </div>
     )

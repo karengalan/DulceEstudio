@@ -11,21 +11,21 @@ export default function Show({ event, volverAlPanel = false }) {
         <div className="flex min-h-screen flex-col">
             <Header />
 
-            <main className="mx-auto w-full max-w-6xl flex-1 px-6 py-8 text-[#242423]">
+            <main className="mx-auto w-full max-w-6xl flex-1 px-6 py-8 text-texto">
                 <Link
                     href={volverAlPanel ? '/dashboard' : '/eventos'}
-                    className="mb-5 inline-block font-bold text-[#21694E] underline"
+                    className="mb-5 inline-block font-bold text-enlace underline"
                 >
                     {volverAlPanel ? '← Volver al panel' : '← Volver a los talleres'}
                 </Link>
 
-                <article className="grid items-center gap-6 rounded-3xl bg-[#F8F1F8] p-6 md:grid-cols-2 md:gap-8 md:p-10">
+                <article className="grid items-center gap-6 rounded-3xl bg-panel p-6 md:grid-cols-2 md:gap-8 md:p-10">
                     <div className="space-y-4">
-                        <span className="inline-block rounded-full bg-[#BFD8C2] px-3 py-1 text-sm font-semibold">
+                        <span className="inline-block rounded-full bg-categoria px-3 py-1 text-sm font-semibold">
                             {event.category}
                         </span>
 
-                        <h2 className="text-3xl font-semibold text-[#754075] md:text-4xl">
+                        <h2 className="text-3xl font-semibold text-titulo md:text-4xl">
                             {event.title}
                         </h2>
 
@@ -41,7 +41,7 @@ export default function Show({ event, volverAlPanel = false }) {
                     <img
                         src={event.image}
                         alt={event.title}
-                        className="aspect-[3/2] w-full rounded-2xl object-cover shadow-sm"
+                        className="aspect-3/2 w-full rounded-2xl object-cover shadow-sm"
                     />
                 </article>
             </main>

@@ -9,7 +9,7 @@ export default function Login() {
     })
 
     const claseCampo =
-        'w-full rounded-lg border border-[#21694E] bg-white px-3 py-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#21694E]'
+        'w-full rounded-lg border border-borde bg-tarjeta px-3 py-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foco'
 
     function enviarFormulario(evento) {
         evento.preventDefault()
@@ -26,8 +26,8 @@ export default function Login() {
             <Header />
 
             <main className="flex-1 px-6 py-10">
-                <section className="mx-auto max-w-md rounded-2xl bg-[#F8F1F8] p-6">
-                    <h1 className="mb-6 text-3xl font-bold text-[#754075]">
+                <section className="mx-auto max-w-md rounded-2xl bg-panel p-6">
+                    <h1 className="mb-6 text-3xl font-bold text-titulo">
                         Iniciar sesión
                     </h1>
 
@@ -55,7 +55,7 @@ export default function Login() {
                             />
 
                             {errors.email && (
-                                <p role="alert" className="mt-1 text-sm text-red-700">
+                                <p role="alert" className="mt-1 text-sm text-error">
                                     {errors.email}
                                 </p>
                             )}
@@ -83,7 +83,7 @@ export default function Login() {
                             />
 
                             {errors.password && (
-                                <p role="alert" className="mt-1 text-sm text-red-700">
+                                <p role="alert" className="mt-1 text-sm text-error">
                                     {errors.password}
                                 </p>
                             )}
@@ -92,7 +92,7 @@ export default function Login() {
                         <button
                             type="submit"
                             disabled={processing}
-                            className="w-full rounded-lg bg-[#21694E] px-4 py-3 font-semibold text-white hover:bg-[#18513B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#21694E] disabled:cursor-wait disabled:opacity-60"
+                            className="w-full rounded-lg bg-accion px-4 py-3 font-semibold text-texto-accion hover:bg-accion-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foco disabled:cursor-wait disabled:opacity-60"
                         >
                             {processing ? 'Ingresando…' : 'Iniciar sesión'}
                         </button>
@@ -102,7 +102,7 @@ export default function Login() {
                         ¿Todavía no tenés una cuenta?{' '}
                         <Link
                             href="/registro"
-                            className="text-[#21694E] underline"
+                            className="text-enlace underline"
                         >
                             Registrate
                         </Link>
@@ -110,7 +110,7 @@ export default function Login() {
 
                     <Link
                         href="/eventos"
-                        className="mt-4 inline-block text-[#21694E] underline"
+                        className="mt-4 inline-block text-enlace underline"
                     >
                         Volver a los talleres
                     </Link>

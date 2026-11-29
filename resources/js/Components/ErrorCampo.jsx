@@ -4,7 +4,7 @@ export default function ErrorCampo({ mensaje }) {
     }
 
     return (
-        <p role="alert" className="mt-1 text-sm text-red-700">
+        <p role="alert" className="mt-1 text-sm text-error">
             {mensaje}
         </p>
     )
