@@ -91,27 +91,32 @@ export default function Index({ events, categorias, filtros }) {
             <main className="space-y-8 px-6 py-8">
                 <Hero />
 
-                <ListaCategorias
-                    categorias={['Todos', ...categorias]}
-                    categoriaSeleccionada={categoriaSeleccionada}
-                    onSeleccionarCategoria={cambiarCategoria}
-                />
+                <section
+                    aria-label="Filtros de talleres"
+                    className="mx-auto max-w-6xl space-y-6 rounded-2xl border border-borde-suave bg-panel p-5 sm:p-6"
+                >
+                    <ListaCategorias
+                        categorias={['Todos', ...categorias]}
+                        categoriaSeleccionada={categoriaSeleccionada}
+                        onSeleccionarCategoria={cambiarCategoria}
+                    />
 
-                <Buscador
-                    busqueda={busqueda}
-                    onCambiarBusqueda={cambiarBusqueda}
-                />
+                    <Buscador
+                        busqueda={busqueda}
+                        onCambiarBusqueda={cambiarBusqueda}
+                    />
 
 
 
-                <FiltrosAvanzados
-                    valores={rangos}
-                    onCambiar={cambiarRango}
-                    onAplicar={aplicarRangos}
-                    onLimpiar={limpiarRangos}
-                    errores={errors}
-                    procesando={processing}
-                />
+                    <FiltrosAvanzados
+                        valores={rangos}
+                        onCambiar={cambiarRango}
+                        onAplicar={aplicarRangos}
+                        onLimpiar={limpiarRangos}
+                        errores={errors}
+                        procesando={processing}
+                    />
+                </section>
 
                 <ListaEventos eventos={events.data} />
 

@@ -9,7 +9,9 @@ function Header() {
         <header className="border-b border-titulo bg-cabecera text-texto">
             <div className="mx-auto flex max-w-6xl flex-col gap-4 px-6 py-4 md:flex-row md:items-center md:justify-between">
 
-                <div className="flex items-center gap-3">
+                <Link
+                    href="/"
+                    className="flex items-center gap-3 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foco">
                     <img
                         src={logo}
                         alt="Logo de Dulce Estudio"
@@ -19,33 +21,27 @@ function Header() {
                     <h1 className="text-3xl font-semibold">
                         Dulce Estudio
                     </h1>
-                </div>
+                </Link>
 
                 <nav
                     aria-label="Navegación principal"
                     className="flex flex-wrap items-center gap-2"
                 >
                     <BotonTema />
-                    <button
-                        type="button"
+                    <Link
+                        href="/"
                         className="rounded-lg px-3 py-2 font-semibold transition-colors hover:bg-panel focus-visible:outline-2 focus-visible:outline-foco"
                     >
                         Inicio
-                    </button>
+                    </Link>
 
-                    <button
-                        type="button"
+                    <Link
+                        href="/eventos"
                         className="rounded-lg px-3 py-2 font-semibold transition-colors hover:bg-panel focus-visible:outline-2 focus-visible:outline-foco"
                     >
                         Eventos
-                    </button>
+                    </Link>
 
-                    <button
-                        type="button"
-                        className="rounded-lg px-3 py-2 font-semibold transition-colors hover:bg-panel focus-visible:outline-2 focus-visible:outline-foco"
-                    >
-                        Favoritos
-                    </button>
 
                     {auth.user ? (
                         <>
@@ -55,6 +51,7 @@ function Header() {
                             >
                                 Mis talleres
                             </Link>
+                            <div className="flex flex-wrap items-center gap-2 sm:flex-nowrap">
                             <span className="px-3 py-2 font-semibold">
                                 Hola, {auth.user.name}
                             </span>
@@ -63,23 +60,24 @@ function Header() {
                                 href="/logout"
                                 method="post"
                                 as="button"
-                                className="rounded-lg bg-accion px-4 py-2 font-semibold text-texto-accion transition-colors hover:bg-accion-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foco"
+                                className="shrink-0 rounded-lg bg-accion px-4 py-2 font-semibold text-texto-accion transition-colors hover:bg-accion-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foco"
                             >
                                 Cerrar sesión
                             </Link>
-                        </>
-                    ) : (
-                        <Link
-                            href="/login"
-                            className="rounded-lg bg-accion px-4 py-2 font-semibold text-texto-accion transition-colors hover:bg-accion-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foco"
-                        >
-                            Iniciar sesión
-                        </Link>
+                        </div>
+                </>
+                ) : (
+                <Link
+                    href="/login"
+                    className="rounded-lg bg-accion px-4 py-2 font-semibold text-texto-accion transition-colors hover:bg-accion-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foco"
+                >
+                    Iniciar sesión
+                </Link>
                     )}
-                </nav>
+            </nav>
 
-            </div>
-        </header>
+        </div>
+        </header >
     )
 }
 

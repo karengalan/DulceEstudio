@@ -49,7 +49,7 @@ export default function FiltrosAvanzados({
     }
 
     return (
-        <section className="mx-auto max-w-6xl rounded-2xl border border-borde-suave bg-panel p-5">
+        <section className="border-t border-borde-suave pt-6">
             <h2 className="text-2xl font-semibold text-titulo">
                 Filtrar por precio y fecha
             </h2>
