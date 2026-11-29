@@ -13,7 +13,13 @@ class DashboardController extends Controller
     {
         Gate::authorize('viewAny', Event::class);
         $usuario = $request->user();
-        $events = Event::orderBy('date')->orderBy('id')
+        $consulta = Event::query();
+
+        if (!$usuario->tienePermiso('ver_todos_los_talleres')) {
+            $consulta->where('user_id', $usuario->id);
+        }
+
+        $events = $consulta -> orderBy('date')->orderBy('id')
             ->paginate(6)
             ->withQueryString()
             ->through(function (Event $event) use ($usuario) {

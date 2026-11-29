@@ -9,7 +9,8 @@ class EventPolicy
 {
     public function viewAny(User $user): bool
     {
-        return $user->tienePermiso('ver_todos_los_talleres');
+        return $user->tienePermiso('ver_todos_los_talleres')
+            || $user->tienePermiso('ver_talleres_propios');
     }
 
     public function create(User $user): bool
