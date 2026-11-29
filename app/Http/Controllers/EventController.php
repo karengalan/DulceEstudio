@@ -18,6 +18,13 @@ class EventController extends Controller
         $busqueda = trim((string) $request->query('busqueda', ''));
         $categoria = (string) $request->query('categoria', 'Todos');
 
+        $datosFiltros = $this->validarFiltros($request);
+
+        $precioMin = $datosFiltros['precio_min'] ?? '';
+        $precioMax = $datosFiltros['precio_max'] ?? '';
+        $fechaDesde = $datosFiltros['fecha_desde'] ?? '';
+        $fechaHasta = $datosFiltros['fecha_hasta'] ?? '';
+
         $consulta = Event::query();
 
         if ($busqueda !== '') {
@@ -26,6 +33,22 @@ class EventController extends Controller
 
         if ($categoria !== 'Todos') {
             $consulta->where('category', $categoria);
+        }
+
+        if ($precioMin !== '') {
+            $consulta->where('price', '>=', $precioMin);
+        }
+
+        if ($precioMax !== '') {
+            $consulta->where('price', '<=', $precioMax);
+        }
+
+        if ($fechaDesde !== '') {
+            $consulta->where('date', '>=', $fechaDesde);
+        }
+
+        if ($fechaHasta !== '') {
+            $consulta->where('date', '<=', $fechaHasta);
         }
 
         $events = $consulta->orderBy('date')->orderBy('id')
@@ -40,6 +63,10 @@ class EventController extends Controller
             'filtros' => [
                 'busqueda' => $busqueda,
                 'categoria' => $categoria,
+                'precio_min' => $precioMin,
+                'precio_max' => $precioMax,
+                'fecha_desde' => $fechaDesde,
+                'fecha_hasta' => $fechaHasta,
             ],
         ]);
     }
@@ -257,5 +284,33 @@ class EventController extends Controller
             $precio['mensajes'],
             $imagen['mensajes']
         ));
+    }
+
+    private function validarFiltros(Request $request): array
+    {
+        $reglas = [
+            'precio_min' => ['nullable', 'numeric', 'min:0', 'max:99999999.99', 'decimal:0,2'],
+            'precio_max' => ['nullable', 'numeric', 'min:0', 'max:99999999.99', 'decimal:0,2'],
+            'fecha_desde' => ['nullable', 'date_format:Y-m-d'],
+            'fecha_hasta' => ['nullable', 'date_format:Y-m-d'],
+        ];
+
+        if ($request->filled('precio_min')) {
+            $reglas['precio_max'][] = 'gte:precio_min';
+        }
+
+        if ($request->filled('fecha_desde')) {
+            $reglas['fecha_hasta'][] = 'after_or_equal:fecha_desde';
+        }
+
+        return $request->validate($reglas, [
+            'numeric' => 'Ingresá un precio válido.',
+            'min' => 'El precio no puede ser negativo.',
+            'max' => 'El precio no puede superar los 99.999.999,99.',
+            'decimal' => 'El precio puede tener hasta dos decimales.',
+            'gte' => 'El precio máximo debe ser mayor o igual al mínimo.',
+            'date_format' => 'Ingresá una fecha válida.',
+            'after_or_equal' => 'La fecha final debe ser igual o posterior a la inicial.',
+        ]);
     }
 }
