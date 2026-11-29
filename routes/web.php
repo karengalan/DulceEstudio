@@ -32,3 +32,6 @@ Route::post('/dashboard/talleres', [EventController::class, 'store'])
 
 Route::put('/dashboard/talleres/{id}', [EventController::class, 'update'])
     ->middleware('auth');
+
+Route::delete('/dashboard/talleres/{id}', [EventController::class, 'destroy'])
+    ->middleware('auth');

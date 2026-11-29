@@ -43,14 +43,14 @@ class EventController extends Controller
             ],
         ]);
     }
-    public function show( Request $request,string $id)
+    public function show(Request $request, string $id)
     {
         $event = Event::findOrFail($id);
 
         return Inertia::render('Events/Show', [
             'event' => $event,
-            'volverAlPanel' => $request ->query('origen') === 'dashboard'
-            && gate::allows('viewAny', Event::class),
+            'volverAlPanel' => $request->query('origen') === 'dashboard'
+                && gate::allows('viewAny', Event::class),
         ]);
     }
     public function create()
@@ -87,7 +87,7 @@ class EventController extends Controller
             throw $error;
         }
 
-        return redirect('/eventos/' . $event->id);
+        return redirect('/eventos/' . $event->id . '?origen=dashboard', 303);
     }
 
     public function edit(string $id)
@@ -102,50 +102,70 @@ class EventController extends Controller
     }
 
     public function update(Request $request, string $id)
-{
-    $event = Event::findOrFail($id);
-    Gate::authorize('update', $event);
+    {
+        $event = Event::findOrFail($id);
+        Gate::authorize('update', $event);
 
-    $datos = $this->validarTaller($request, true);
-    $categoria = Category::findOrFail($datos['category_id']);
+        $datos = $this->validarTaller($request, true);
+        $categoria = Category::findOrFail($datos['category_id']);
 
-    $datos['category'] = $categoria->name;
+        $datos['category'] = $categoria->name;
 
-    $imagenAnterior = $event->image;
-    $imagenNueva = null;
+        $imagenAnterior = $event->image;
+        $imagenNueva = null;
 
-    unset($datos['image']);
+        unset($datos['image']);
 
-    if ($request->hasFile('image')) {
-        $imagenNueva = ImagenEvento::guardar($request->file('image'));
+        if ($request->hasFile('image')) {
+            $imagenNueva = ImagenEvento::guardar($request->file('image'));
 
-        if ($imagenNueva === '/storage/') {
-            throw ValidationException::withMessages([
-                'image' => 'No se pudo guardar la imagen. Intentá nuevamente.',
-            ]);
+            if ($imagenNueva === '/storage/') {
+                throw ValidationException::withMessages([
+                    'image' => 'No se pudo guardar la imagen. Intentá nuevamente.',
+                ]);
+            }
+
+            $datos['image'] = $imagenNueva;
         }
 
-        $datos['image'] = $imagenNueva;
+        try {
+            DB::transaction(function () use ($event, $datos) {
+                $event->update($datos);
+            });
+        } catch (\Throwable $error) {
+            if ($imagenNueva !== null) {
+                ImagenEvento::eliminar($imagenNueva);
+            }
+
+            throw $error;
+        }
+
+        if ($imagenNueva !== null && $imagenAnterior !== $imagenNueva) {
+            ImagenEvento::eliminar($imagenAnterior);
+        }
+
+        return redirect('/eventos/' . $event->id . '?origen=dashboard', 303);
     }
 
-    try {
-        DB::transaction(function () use ($event, $datos) {
-            $event->update($datos);
+    public function destroy(string $id)
+    {
+        $event = Event::findOrFail($id);
+        Gate::authorize('delete', $event);
+
+        $imagen = $event->image;
+
+        DB::transaction(function () use ($event) {
+            $event->delete();
         });
-    } catch (\Throwable $error) {
-        if ($imagenNueva !== null) {
-            ImagenEvento::eliminar($imagenNueva);
-        }
 
-        throw $error;
+        ImagenEvento::eliminar($imagen);
+
+        $destino = Gate::allows('viewAny', Event::class)
+            ? '/dashboard'
+            : '/eventos';
+
+        return redirect($destino, 303);
     }
-
-    if ($imagenNueva !== null && $imagenAnterior !== $imagenNueva) {
-        ImagenEvento::eliminar($imagenAnterior);
-    }
-
-    return redirect('/eventos/' . $event->id . '?origen=dashboard', 303);
-}
 
     private function validarTaller(Request $request, bool $esEdicion = false): array
     {
