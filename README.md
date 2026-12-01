@@ -37,6 +37,7 @@ Este proyecto corresponde al Trabajo Práctico 4 de Programación Web Avanzada. 
 - Vista de detalle de cada taller en `/eventos/{id}`.
 - Categorías del filtro generadas a partir de los talleres cargados.
 - Imágenes optimizadas en formato WebP para una carga más rápida.
+- Subida de imágenes reales (JPG, PNG o WebP, hasta 2 MB) al crear y editar talleres.
 - Diseño adaptable a celulares, tablets y computadoras.
 
 ## Estructura de componentes y estado
@@ -138,13 +139,19 @@ Se necesita PHP 8.2 o superior con PDO MySQL habilitado, Composer, Node.js, npm 
 
    Los seeders crean los roles y permisos, un usuario administrador, un usuario organizador, las cuatro categorías y los ocho talleres.
 
-6. Iniciar Laravel en una terminal.
+6. Crear el enlace público para las imágenes que se suban. Sin este paso, las imágenes de los talleres nuevos no se ven en el navegador.
+
+   ```bash
+   php artisan storage:link
+   ```
+
+7. Iniciar Laravel en una terminal.
 
    ```bash
    php artisan serve
    ```
 
-7. En otra terminal, dentro de la misma carpeta, iniciar Vite.
+8. En otra terminal, dentro de la misma carpeta, iniciar Vite.
 
    ```bash
    npm run dev
@@ -152,6 +159,16 @@ Se necesita PHP 8.2 o superior con PDO MySQL habilitado, Composer, Node.js, npm 
 
 Con ambos servidores activos, abrir [Dulce Estudio](http://127.0.0.1:8000/eventos). La página de inicio también redirige al listado de talleres.
 
+
+## Subida de imágenes
+
+Los formularios de crear y editar un taller permiten subir una imagen real. Laravel valida que sea JPG, PNG o WebP y que pese como máximo 2 MB. Al crear un taller la imagen es obligatoria, y al editarlo es opcional: si no se elige otra, se conserva la actual.
+
+- Los archivos se guardan en `storage/app/public/events` mediante `Storage::disk('public')`.
+- En la columna `image` de `events` se guarda la ruta pública, por ejemplo `/storage/events/archivo.jpg`. Las tarjetas y la vista de detalle usan esa ruta directamente.
+- `php artisan storage:link` crea el acceso `public/storage`, que permite al navegador leer esos archivos.
+- La clase `app/Support/ImagenEvento.php` guarda y borra las imágenes. Al reemplazar una imagen o eliminar un taller, borra el archivo anterior, pero nunca toca las imágenes de ejemplo de `public/images`.
+- Las imágenes subidas no se versionan en Git. Cada instalación nueva empieza solo con las imágenes de ejemplo de los seeders.
 
 ## Usuarios de prueba
 
