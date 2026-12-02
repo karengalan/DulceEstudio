@@ -6,7 +6,7 @@ Dulce Estudio es una plataforma de talleres y cursos de pastelería,
 dirigida tanto a personas que recién comienzan como a quienes ya
 tienen experiencia y quieren seguir aprendiendo.
 
-Este proyecto corresponde al Trabajo Práctico 4 de Programación Web Avanzada. Continúa el TP3 y reutiliza sus componentes de React. Los datos de los talleres se guardan en MySQL.
+Este proyecto corresponde al Trabajo Práctico Final Integrador de Programación Web Avanzada. Continúa el desarrollo de los TP3 y TP4 e integra Laravel, Inertia.js, React y MySQL. Incluye un catálogo público y un panel privado para administrar talleres, con autenticación, roles, permisos y subida de imágenes.
 
 ## Integrantes
 
@@ -29,26 +29,43 @@ Este proyecto corresponde al Trabajo Práctico 4 de Programación Web Avanzada. 
 
 ## Funcionalidades
 
-- Visualización de ocho talleres de prueba, ordenados por fecha.
+- Catálogo público paginado y ordenado por fecha, con ocho talleres de ejemplo cargados mediante seeders.
 - Filtrado de talleres por categoría.
 - Búsqueda por nombre, sin distinguir mayúsculas y minúsculas.
 - Combinación del filtro por categoría con la búsqueda.
 - Mensaje cuando no se encuentran resultados.
 - Vista de detalle de cada taller en `/eventos/{id}`.
 - Categorías del filtro generadas a partir de los talleres cargados.
-- Imágenes optimizadas en formato WebP para una carga más rápida.
+- Imágenes de ejemplo optimizadas en formato WebP.
 - Subida de imágenes reales (JPG, PNG o WebP, hasta 2 MB) al crear y editar talleres.
 - Diseño adaptable a celulares, tablets y computadoras.
+- Registro, inicio y cierre de sesión implementados manualmente.
+- Panel privado para crear, editar y eliminar talleres.
+- Validación en Laravel con mensajes en español debajo de los campos.
+- Rol Organizador asignado automáticamente al registrarse.
+- Administrador con acceso a todos los talleres y organizador limitado a los que creó.
+- Autorización en Laravel mediante Policies y botones condicionados por permisos en React.
+- Filtros avanzados por rango de precio y fecha, combinados con búsqueda y categoría.
+- Modo claro y oscuro con la preferencia guardada en el navegador.
 
 ## Estructura de componentes y estado
 
 ### Rutas
 
-| Ruta | Qué hace | Página de React |
-|---|---|---|
-| `/` | Redirige a `/eventos`. | - |
-| `/eventos` | Lista los talleres ordenados por fecha. | `Events/Index` |
-| `/eventos/{id}` | Muestra el detalle de un taller. Si el id no existe, responde 404. | `Events/Show` |
+| Método | Ruta | Qué hace | Acceso |
+|---|---|---|---|
+| GET | `/` | Redirige a `/eventos`. | Público |
+| GET | `/eventos` | Lista talleres con filtros y paginación. | Público |
+| GET | `/eventos/{id}` | Muestra el detalle. Responde 404 si no existe. | Público |
+| GET / POST | `/registro` | Muestra el formulario o registra una cuenta como Organizador. | Sin sesión |
+| GET / POST | `/login` | Muestra el formulario o inicia sesión. | Sin sesión |
+| POST | `/logout` | Cierra la sesión. | Autenticado |
+| GET | `/dashboard` | Muestra los talleres que el usuario puede administrar. | Autenticado y autorizado |
+| GET | `/dashboard/talleres/crear` | Muestra el formulario de creación. | Autenticado y autorizado |
+| POST | `/dashboard/talleres` | Valida y guarda un taller. | Autenticado y autorizado |
+| GET | `/dashboard/talleres/{id}/editar` | Muestra el formulario de edición. | Autenticado y autorizado |
+| PUT | `/dashboard/talleres/{id}` | Valida y actualiza un taller. | Autenticado y autorizado |
+| DELETE | `/dashboard/talleres/{id}` | Elimina un taller. | Autenticado y autorizado |
 
 ### Flujo de datos
 
@@ -56,37 +73,57 @@ Este proyecto corresponde al Trabajo Práctico 4 de Programación Web Avanzada. 
 
 ### Componentes
 
-- `Pages/Events/Index.jsx`: página del listado. Guarda el estado y calcula la lista de talleres a mostrar.
+- `Pages/Events/Index.jsx`: página del catálogo. Conserva los valores de los filtros, envía las consultas a Laravel y muestra los resultados paginados.
 - `Pages/Events/Show.jsx`: página con el detalle de un taller.
 - `Components/Header.jsx`, `Hero.jsx` y `Footer.jsx`: encabezado, presentación y pie de página.
 - `Components/ListaCategorias.jsx` y `TarjetaCategorias.jsx`: botones del filtro por categoría.
 - `Components/Buscador.jsx`: campo de búsqueda por nombre.
 - `Components/ListaEventos.jsx` y `TarjetaEventos.jsx`: lista de talleres y tarjeta de cada uno, con enlace al detalle.
 - `utils/format.js`: funciones `formatearFecha` y `formatearPrecio`, usadas en la tarjeta y en el detalle.
+- `Pages/Auth/Login.jsx` y `Registro.jsx`: formularios de inicio de sesión y registro.
+- `Pages/Dashboard.jsx`: panel privado con acciones según los permisos recibidos.
+- `Pages/Events/Create.jsx` y `Edit.jsx`: formularios para crear y editar talleres.
+- `Components/FiltrosAvanzados.jsx`: campos para filtrar por precio y fecha.
+- `Components/Paginacion.jsx`: controles para navegar por los resultados.
+- `Components/BotonEliminarTaller.jsx`: confirmación y envío de la eliminación.
+- `Components/ErrorCampo.jsx`: mensajes de validación debajo de los campos.
+- `Components/BotonTema.jsx`: cambio de tema y guardado de la preferencia.
 
 ### Estado
 
-El estado vive en `Index.jsx` con `useState`:
+En `Index.jsx`, `useState` conserva la búsqueda y la categoría seleccionada. Sus valores iniciales llegan desde Laravel mediante la prop `filtros`.
 
-- `categoriaSeleccionada`: categoría activa, que empieza en `Todos`.
-- `busqueda`: texto escrito en el buscador.
+Los rangos de precio y fecha se manejan con `useForm` de Inertia:
 
-Con esos dos valores, `Index` filtra los talleres y le pasa a `ListaEventos` solo los que coinciden. Las categorías se obtienen de los propios talleres, por lo que si se agrega una nueva en la base, aparece sola en el filtro. `ListaCategorias` y `Buscador` reciben el valor actual y una función para modificarlo, y no guardan estado propio.
+- `precio_min` y `precio_max`: límites del precio.
+- `fecha_desde` y `fecha_hasta`: límites de fecha.
+
+React envía estos valores a `/eventos`. `EventController::index` valida los rangos, combina las condiciones y consulta los talleres con Eloquent. El filtrado se realiza en Laravel.
+
+Los resultados se obtienen con `paginate(6)` y se envían a React mediante Inertia. `withQueryString()` conserva los filtros en los enlaces de paginación.
+
+Las categorías del filtro se obtienen de los talleres cargados. `ListaCategorias`, `Buscador` y `FiltrosAvanzados` reciben sus valores y las funciones necesarias desde `Index`.
 
 ## Modelo de datos
 
-El proyecto usa tres tablas relacionadas entre sí.
+El modelo principal del proyecto usa siete tablas relacionadas: usuarios, categorías, talleres, roles, permisos y las dos tablas intermedias para asignar roles y permisos.
 
 | Tabla | Qué guarda | Campos principales |
 |---|---|---|
 | `users` | Las personas que usan la plataforma. | `id`, `name`, `email`, `password` |
+| `events` | Los talleres. | `id`, `user_id`, `category_id`, `title`, `description`, `category`, `date`, `location`, `image`, `price` |
 | `categories` | Las categorías de los talleres. | `id`, `name` (único) |
-| `events` | Los talleres. | `id`, `user_id`, `category_id`, `title`, `description`, `date`, `location`, `image`, `price` |
+| `roles` | Los roles Administrador y Organizador. | `id`, `name` |
+| `permissions` | Los permisos disponibles. | `id`, `name` |
+| `role_user` | La relación entre usuarios y roles. | `role_id`, `user_id` |
+| `permission_role` | La relación entre roles y permisos. | `permission_id`, `role_id` |
 
 ### Relaciones
 
 - Un usuario tiene muchos talleres, y cada taller pertenece a un usuario (`hasMany` en `User` y `belongsTo` en `Event`).
 - Una categoría tiene muchos talleres, y cada taller pertenece a una categoría (`hasMany` en `Category` y `belongsTo` en `Event`).
+- Los usuarios pueden tener varios roles, y cada rol puede pertenecer a varios usuarios (`belongsToMany`, mediante `role_user`).
+- Los roles pueden tener varios permisos, y cada permiso puede pertenecer a varios roles (`belongsToMany`, mediante `permission_role`).
 
 ### Claves foráneas de `events`
 
@@ -97,7 +134,7 @@ Las dos columnas aceptan valores nulos, porque se agregaron con una migración s
 
 ## Instrucciones de ejecución
 
-Se necesita PHP 8.2 o superior con PDO MySQL habilitado, Composer, Node.js, npm y MySQL o MariaDB. El proyecto se probó con Node.js 24 y el servicio MySQL de XAMPP.
+Se necesita PHP 8.2 o superior con las extensiones PDO MySQL y fileinfo habilitadas, Composer, Node.js, npm y MySQL o MariaDB. El proyecto se probó con Node.js 24 y PHP y MySQL de XAMPP.
 
 1. Clonar el repositorio y entrar en la carpeta.
 

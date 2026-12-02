@@ -29,18 +29,7 @@ export default function Index({ events, categorias, filtros }) {
 
     function aplicarRangos(evento) {
         evento.preventDefault()
-
-        transform((datos) => ({
-            ...datos,
-            busqueda,
-            categoria: categoriaSeleccionada,
-        }))
-
-        get('/eventos', {
-            preserveState: true,
-            preserveScroll: true,
-            replace: true,
-        })
+        aplicarFiltros(busqueda, categoriaSeleccionada)
     }
 
     function limpiarRangos() {
@@ -63,11 +52,13 @@ export default function Index({ events, categorias, filtros }) {
     }
 
     function aplicarFiltros(nuevaBusqueda, nuevaCategoria) {
-        router.get('/eventos', {
-            ...rangos,
+        transform((datos) => ({
+            ...datos,
             busqueda: nuevaBusqueda,
             categoria: nuevaCategoria,
-        }, {
+        }))
+
+        get('/eventos', {
             preserveState: true,
             preserveScroll: true,
             replace: true,
